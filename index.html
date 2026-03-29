@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Çatı Cafe - Dijital Menü</title>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #2c3e50; color: white; margin: 0; padding: 20px; }
+        h1 { text-align: center; color: #e67e22; }
+        .kategori { background: #34495e; padding: 10px; border-radius: 8px; margin-bottom: 20px; }
+        .urun { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px dashed #5d6d7e; }
+        .urun:last-child { border-bottom: none; }
+        button { background: #e67e22; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        button:active { background: #d35400; }
+    </style>
+</head>
+<body>
+    <h1>☕ Çatı Cafe Menü</h1>
+    
+    <div class="kategori">
+        <h3>💨 Nargile Çeşitleri</h3>
+        <div class="urun"><span>Klasik Anason</span> <button onclick="siparis('Anason Nargile')">Sipariş</button></div>
+        <div class="urun"><span>Çatı Özel Karışım</span> <button onclick="siparis('Çatı Özel Nargile')">Sipariş</button></div>
+    </div>
+
+    <div class="kategori">
+        <h3>☕ Çay & Kahve</h3>
+        <div class="urun"><span>Tavşan Kanı Çay</span> <button onclick="siparis('Çay')">Sipariş</button></div>
+        <div class="urun"><span>Türk Kahvesi</span> <button onclick="siparis('Türk Kahvesi')">Sipariş</button></div>
+        <div class="urun"><span>Latte</span> <button onclick="siparis('Latte')">Sipariş</button></div>
+    </div>
+
+    <div class="kategori">
+        <h3>🍰 Tatlılar</h3>
+        <div class="urun"><span>Sıcak Sufle</span> <button onclick="siparis('Sufle')">Sipariş</button></div>
+        <div class="urun"><span>San Sebastian</span> <button onclick="siparis('San Sebastian')">Sipariş</button></div>
+    </div>
+
+    <script>
+        const firebaseConfig = { databaseURL: "https://cati-cafe-menu-default-rtdb.firebaseio.com/" };
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        function siparis(urunAdi) {
+            const masa = prompt("Masa numaranızı giriniz:");
+            if (masa) {
+                database.ref('siparisler').push({
+                    masa: masa,
+                    urun: urunAdi,
+                    saat: new Date().toLocaleTimeString('tr-TR')
+                });
+                alert("Siparişiniz gönderildi! Afiyet olsun.");
+            }
+        }
+    </script>
+</body>
+</html>
